@@ -14,11 +14,6 @@ class ApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    // --- AUTH ENDPOINT TESTS (3 tests) ---
-
-    /**
-     * Test successful login returns a token.
-     */
     public function test_auth_login_success(): void
     {
         $user = User::factory()->create([
@@ -38,9 +33,7 @@ class ApiTest extends TestCase
             ]);
     }
 
-    /**
-     * Test login fails with invalid credentials.
-     */
+
     public function test_auth_login_failure_invalid_credentials(): void
     {
         $user = User::factory()->create([
@@ -59,9 +52,7 @@ class ApiTest extends TestCase
             ]);
     }
 
-    /**
-     * Test login validation errors.
-     */
+
     public function test_auth_login_validation_error(): void
     {
         $response = $this->postJson('/api/login', [
@@ -73,11 +64,7 @@ class ApiTest extends TestCase
             ->assertJsonValidationErrors(['email', 'password']);
     }
 
-    // --- PERFUMES ENDPOINT TESTS (3 tests) ---
 
-    /**
-     * Test accessing perfumes index without a token fails.
-     */
     public function test_perfumes_index_unauthenticated(): void
     {
         $response = $this->getJson('/api/perfumes');
@@ -85,15 +72,12 @@ class ApiTest extends TestCase
         $response->assertStatus(401);
     }
 
-    /**
-     * Test listing perfumes with a valid token.
-     */
+
     public function test_perfumes_index_with_token_success(): void
     {
         $user = User::factory()->create();
         $token = $user->createToken('test_token')->plainTextToken;
 
-        // Create marcas, categories, perfumes and reviews
         $marca = Marca::factory()->create(['nombre' => 'Dior']);
         $categoria = Categoria::factory()->create(['nombre' => 'Amaderado']);
 
@@ -127,9 +111,7 @@ class ApiTest extends TestCase
             ]);
     }
 
-    /**
-     * Test listing perfumes filtering by name.
-     */
+
     public function test_perfumes_index_with_search_filter(): void
     {
         $user = User::factory()->create();
@@ -150,7 +132,7 @@ class ApiTest extends TestCase
             'categoria_id' => $categoria->id,
         ]);
 
-        // Search for 'Sauvage'
+
         $response = $this->withHeader('Authorization', 'Bearer ' . $token)
             ->getJson('/api/perfumes?search=Sauvage');
 

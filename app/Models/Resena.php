@@ -20,17 +20,13 @@ class Resena extends Model
         'proyeccion',
     ];
 
-    /**
-     * Get the user that wrote the review.
-     */
+ 
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    /**
-     * Get the perfume that was reviewed.
-     */
+
     public function perfume()
     {
         return $this->belongsTo(Perfume::class, 'perfume_id');

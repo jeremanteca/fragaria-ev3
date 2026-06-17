@@ -9,15 +9,12 @@ use Illuminate\Http\Request;
 
 class PerfumeController extends Controller
 {
-    /**
-     * Display the perfumes catalog.
-     */
+
     public function index(Request $request)
     {
         $marcas = Marca::orderBy('nombre')->get();
         $categorias = Categoria::orderBy('nombre')->get();
 
-        // Get filters from request
         $filters = $request->only(['search', 'marca', 'categoria']);
 
         $perfumes = Perfume::filter($filters)
@@ -34,9 +31,7 @@ class PerfumeController extends Controller
         ]);
     }
 
-    /**
-     * Display a specific perfume detail.
-     */
+
     public function show(Perfume $perfume)
     {
         $perfume->load(['marca', 'categoria']);

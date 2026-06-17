@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\Gate;
 
 class ResenaController extends Controller
 {
-    /**
-     * Store a newly created review in storage.
-     */
+
     public function store(Request $request, Perfume $perfume)
     {
         $request->validate([
@@ -21,7 +19,7 @@ class ResenaController extends Controller
             'proyeccion' => ['required', 'string', 'in:Leve,Moderado,Intenso'],
         ]);
 
-        // Ensure user hasn't already reviewed this perfume
+  
         $alreadyReviewed = Resena::where('user_id', auth()->id())
             ->where('perfume_id', $perfume->id)
             ->exists();
@@ -42,9 +40,7 @@ class ResenaController extends Controller
         return redirect()->back()->with('success', '¡Reseña publicada con éxito!');
     }
 
-    /**
-     * Update the specified review in storage.
-     */
+
     public function update(Request $request, Resena $resena)
     {
         Gate::authorize('update', $resena);
@@ -61,9 +57,7 @@ class ResenaController extends Controller
         return redirect()->back()->with('success', 'Reseña actualizada con éxito.');
     }
 
-    /**
-     * Remove the specified review from storage.
-     */
+
     public function destroy(Resena $resena)
     {
         Gate::authorize('delete', $resena);

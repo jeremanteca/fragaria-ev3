@@ -19,51 +19,35 @@ class Perfume extends Model
         'categoria_id',
     ];
 
-    /**
-     * Get the brand of the perfume.
-     */
     public function marca()
     {
         return $this->belongsTo(Marca::class, 'marca_id');
     }
 
-    /**
-     * Get the olfactory category of the perfume.
-     */
     public function categoria()
     {
         return $this->belongsTo(Categoria::class, 'categoria_id');
     }
 
-    /**
-     * Get the reviews for the perfume.
-     */
     public function resenas()
     {
         return $this->hasMany(Resena::class, 'perfume_id');
     }
 
-    /**
-     * Accessor for dynamic calificacion average.
-     */
     public function getCalificacionAttribute()
     {
         $avg = $this->resenas()->avg('calificacion');
         return $avg ? round($avg, 1) : 0;
     }
 
-    /**
-     * Accessor for dynamic duracion average.
-     */
+
     public function getDuracionAttribute()
     {
         $avg = $this->resenas()->avg('duracion');
         return $avg ? round($avg, 1) : 0;
     }
 
-    /**
-     * Accessor for dynamic proyeccion average.
-     */
+
     public function getProyeccionAttribute()
     {
         $reviews = $this->resenas;
@@ -92,9 +76,7 @@ class Perfume extends Model
         return $reverseMapping[(int)$avg] ?? 'N/A';
     }
 
-    /**
-     * Scope to filter perfumes by brand, category, and search query.
-     */
+
     public function scopeFilter($query, array $filters)
     {
         $query->when($filters['search'] ?? null, function ($query, $search) {

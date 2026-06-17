@@ -12,11 +12,11 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /**  */
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * 
      *
      * @var list<string>
      */
@@ -29,16 +29,14 @@ class User extends Authenticatable
         'password',
     ];
 
-    /**
-     * Get the reviews for the user.
-     */
+
     public function resenas()
     {
         return $this->hasMany(Resena::class);
     }
 
     /**
-     * The attributes that should be hidden for serialization.
+     *
      *
      * @var list<string>
      */
@@ -48,7 +46,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * xd
      *
      * @return array<string, string>
      */
